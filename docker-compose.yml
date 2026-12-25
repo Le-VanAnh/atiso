@@ -1,0 +1,7 @@
+services:
+  web:
+    build: .
+    ports: ["127.0.0.1:3000:3000"]
+    environment: {ADMIN_PASSWORD: "${ADMIN_PASSWORD:-hoangan-local}"}
+    volumes: ["./data:/app/data"]
+    restart: unless-stopped
