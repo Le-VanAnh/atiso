@@ -54,4 +54,6 @@ try{if(u==='/api/upload'&&req.method==='POST'){if(req.headers.authorization!==TO
  const size=fs.statSync(p).size,h={'Content-Type':MIME[path.extname(p)]||'application/octet-stream','Accept-Ranges':'bytes','X-Content-Type-Options':'nosniff'},m=/bytes=(\d+)-(\d*)/.exec(req.headers.range||'');
  let o={};if(m&&+m[1]<size){o={start:+m[1],end:m[2]?Math.min(+m[2],size-1):size-1};h['Content-Range']=`bytes ${o.start}-${o.end}/${size}`;h['Content-Length']=o.end-o.start+1}
  res.writeHead(o.end!==undefined?206:200,h);fs.createReadStream(p,o).pipe(res)
-}catch(e){send(400,{error:e.message})}}).listen(3000,()=>console.log('http://localhost:3000'));
+}catch(e){send(400,{error:e.message})}}).listen(process.env.PORT || 3000, '0.0.0.0', () => {
+  console.log('Server running');
+});
