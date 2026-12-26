@@ -134,9 +134,20 @@ th{padding:.7rem;background:var(--g);color:white}
  header{gap:.6rem}
  nav{gap:.9rem;font-size:.85rem}
 }
+css
 @media(max-width:760px){
- header{position:static;justify-content:center;padding:1rem 4vw}
- html{scroll-padding-top:0}
+ header{
+   position:fixed !important;
+   top:0;
+   left:0;
+   width:100%;
+   z-index:99999;
+   justify-content:center;
+   padding:1rem 4vw;
+   box-sizing:border-box;
+ }
+ body{padding-top:85px}
+ html{scroll-padding-top:100px}
  nav{width:100%;justify-content:center;gap:.45rem 1rem;flex-wrap:wrap}
  nav a:last-child{padding:.35rem .7rem}
  #home>.hero:first-child{grid-template-columns:minmax(0,1fr);min-height:auto;gap:2rem;padding-block:2.4rem}
