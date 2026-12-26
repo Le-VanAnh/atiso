@@ -2,6 +2,41 @@ services:
   web:
     build: .
     ports: ["127.0.0.1:3000:3000"]
-    environment: {ADMIN_PASSWORD: "${ADMIN_PASSWORD:-hoangan-local}"}
+    environment:
+      HOST: 0.0.0.0
+      ADMIN_PASSWORD: "${ADMIN_PASSWORD:-hoangan-local}"
+      SITE_URL: "${SITE_URL:-http://localhost:3000}"
+      SEPAY_SECRET: "${SEPAY_SECRET:-}"
+      GHN_TOKEN: "${GHN_TOKEN:-}"
+      GHN_SHOP_ID: "${GHN_SHOP_ID:-}"
+      GHN_LIVE: "${GHN_LIVE:-no}"
+      OPENAI_API_KEY: "${OPENAI_API_KEY:-}"
+      OPENAI_MODEL: "${OPENAI_MODEL:-gpt-4.1-mini}"
+      GA_ID: "${GA_ID:-}"
+      GOOGLE_ADS_ID: "${GOOGLE_ADS_ID:-}"
+      GOOGLE_ADS_LABEL: "${GOOGLE_ADS_LABEL:-}"
+      META_PIXEL_ID: "${META_PIXEL_ID:-}"
+      NODE_ENV: "${NODE_ENV:-development}"
+      HOLD_MINUTES: "${HOLD_MINUTES:-60}"
+      PAY_MODE: "${PAY_MODE:-off}"
+      VNP_TMN: "${VNP_TMN:-}"
+      VNP_SECRET: "${VNP_SECRET:-}"
+      MOMO_PARTNER: "${MOMO_PARTNER:-}"
+      MOMO_ACCESS: "${MOMO_ACCESS:-}"
+      MOMO_SECRET: "${MOMO_SECRET:-}"
+      ZALO_APP: "${ZALO_APP:-}"
+      ZALO_KEY1: "${ZALO_KEY1:-}"
+      ZALO_KEY2: "${ZALO_KEY2:-}"
+      RESEND_KEY: "${RESEND_KEY:-}"
+      MAIL_FROM: "${MAIL_FROM:-}"
+      TWILIO_SID: "${TWILIO_SID:-}"
+      TWILIO_TOKEN: "${TWILIO_TOKEN:-}"
+      TWILIO_FROM: "${TWILIO_FROM:-}"
+      SMS_ORDERS: "${SMS_ORDERS:-no}"
+    healthcheck:
+      test: ["CMD","node","-e","fetch('http://127.0.0.1:3000/healthz').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
     volumes: ["./data:/app/data"]
     restart: unless-stopped
