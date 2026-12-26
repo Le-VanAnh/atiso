@@ -214,3 +214,12 @@ css
  .range15{align-items:stretch;flex-direction:column}
  #app .order summary span:first-child{grid-column:1/-1}
 }
+
+
+@media (min-width: 1025px) {
+  #panel > .tabs {
+    max-height: none !important;
+    height: auto !important;
+    overflow-y: visible !important;
+  }
+}
