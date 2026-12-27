@@ -1,0 +1,55 @@
+name: V25 integration
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  staging:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    services:
+      db:
+        image: postgres:17-alpine
+        env:
+          POSTGRES_PASSWORD: localfixture23
+        ports: ["5432:5432"]
+        options: --health-cmd "pg_isready -U postgres" --health-interval 5s --health-timeout 5s --health-retries 20
+      cache:
+        image: redis:7-alpine
+        ports: ["6379:6379"]
+    env:
+      QA19_PG: postgresql://postgres:localfixture23@127.0.0.1:5432/postgres
+      QA19_REDIS: redis://127.0.0.1:6379
+      LOAD19: 5000
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: npm ci --ignore-scripts
+      - run: node test-pg19.mjs
+      - run: node test-storage23.mjs
+      - run: npm install --no-save playwright && npx playwright install --with-deps chromium
+      - run: node test-browser19.cjs
+      - run: node test-browser24.cjs
+      - run: node test-account24.cjs
+      - run: node test-browser241.cjs
+      - run: node test-v25.cjs
+      - name: Test isolated Docker deployment
+        shell: bash
+        run: |
+          set -eu
+          mkdir -p certs
+          openssl req -x509 -newkey rsa:2048 -nodes -days 1 -subj /CN=localhost -addext subjectAltName=DNS:localhost -keyout certs/privkey.pem -out certs/fullchain.pem
+          printf 'SITE_URL=https://localhost\nPG_PASSWORD=%s\nTRUST_EDGE19=%s\nADMIN_PASSWORD=%s\n' "$(openssl rand -hex 32)" "$(openssl rand -hex 32)" "$(openssl rand -hex 24)" >.env
+          node --env-file=.env server.js --init-only
+          docker compose -f deploy19.yml config --quiet
+          docker compose -f deploy19.yml build
+          docker compose -f deploy19.yml up -d --wait postgres redis
+          docker compose -f deploy19.yml run --rm web node migrate19.js data/shop.db
+          docker compose -f deploy19.yml up -d --wait
+          docker compose -f deploy19.yml exec -T edge nginx -t
+          curl -fsS --retry 5 --retry-connrefused --cacert certs/fullchain.pem https://localhost/healthz | grep '"version":25'
+          docker compose -f deploy19.yml exec -T backup node -e "require('fs').accessSync('/backups/last-success')"
+      - if: always()
+        run: if [ -f .env ]; then docker compose -f deploy19.yml down; fi

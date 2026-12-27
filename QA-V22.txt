@@ -1,0 +1,85 @@
+V22 • PostgreSQL 17.5, Redis 6.2, Node 24.24 • local fixture only
+One initial load failure ECONNRESET. No assertion that the cause is proven. Extended keep-alive and added an event-loop yield before PostgreSQL checkout. Clean rerun with no automatic retry in the client except the explicit 20-call duplication scenario. P95 includes resource contention. Scale fixture ran before the HTTP adjustment, same aggregation logic.
+=== reg22b ===
+test
+PASS storefront + 8 admin tabs (simulated DOM)
+PASS 49 API responses + 3 pages
+test-v7
+PASS v7 46 API responses, provider mocks, SEO, SQLite restore, UI scripts (DOM simulation)
+test-v9
+PASS v9 41 API responses + ad tags simulated
+test-v15
+PASS v15 65 API responses + FEFO, staff collision, returns, finance, channels, signed sandbox IPN
+test-team
+500 orders, 130 reads, seconds: 3.56 p95 ms: 469
+PASS 63 users, roles, PDF, pagination, CRM, stock, session revocation
+test-v16
+PASS V16 TOTP, replay, role exemption, limit, consent, CAPI outbox dedup & hash (no network)
+test-v17
+PASS V17 88 HTTP responses, six departments, isolation, assignment, version conflicts, overdue, audit, stock
+test-final17
+PASS V17 final 60 HTTP responses: roles, scoped CRM, KPI, notices, AR, inventory, dealer, packing
+test-v18
+PASS V18 30 HTTP responses + consent, report, A/B, access, email queue, voucher, TikTok mock
+test-v19
+PASS V19 SQLite owner, revoke, catalog, BI, 3 Ads mocks 
+test-ops19
+Backup verified; keep private: backup
+Snapshot verified backup
+Restore verified
+PASS GHN mock mismatched ID, retry, failure, return, duplicate, no fake payment, media restore and damaged backup rejection
+test-v22
+PASS 105 customers, 210 completed orders, net profit inputs, segment totals beyond top 100, cancelled payment, partial + duplicate + full refund
+PASS migration -> V22 twice: integrity, existing login, order, stock, note
+=== ui22b ===
+PASS 390 lost response after commit, reload, wrong phone denied, recovered exactly one COD + voucher
+PASS 390 lookup
+PASS 390 admin
+PASS 390 staff
+PASS 390 partner
+PASS 1440 search, cart, voucher, COD
+PASS 1440 lookup
+PASS 1440 admin
+PASS 1440 staff
+PASS 1440 partner
+=== load22b ===
+PASS receipt owner scope, wrong phone, CTV separation
+orders 0
+orders 1000
+orders 2000
+orders 3000
+orders 4000
+PASS 5000 orders burst 50; retry x20 = 1; race 30 for 9 = 9; stock 0; 48914 ms p95 673 ms
+PASS 1000 parallel catalog requests 3647 ms
+=== scale22 ===
+Seeded through 100000
+Seeded through 600000
+Seeded through 1100000
+Seeded through 1600000
+Synthetic rows 2000000 orders 500000 member profiles and 1110 accounts incl inactive fixtures
+login 200 271 ms
+admin/orders 200 1480 ms
+admin/orders 200 2015 ms
+growth18 200 19470 ms
+PASS totals, first purchase, search, LTV, segments
+=== pg22retry ===
+PASS v9 41 API responses + ad tags simulated
+PASS V17 88 HTTP responses, six departments, isolation, assignment, version conflicts, overdue, audit, stock
+PASS V17 final 60 HTTP responses: roles, scoped CRM, KPI, notices, AR, inventory, dealer, packing
+PASS PostgreSQL Growth
+PASS V19 PostgreSQL owner, revoke, catalog, BI, 3 Ads mocks Redis hits
+PASS receipt owner scope, wrong phone, CTV separation
+orders 0
+orders 1000
+orders 2000
+orders 3000
+orders 4000
+PASS 5000 orders burst 50; retry x20 = 1; race 30 for 9 = 9; stock 0; 447654 ms p95 8265 ms
+PASS 1000 parallel catalog requests 1959 ms
+Snapshot verified /tmp/ha19pg-s1YOQG/saved
+Restore verified
+PASS PostgreSQL snapshot to SQLite, checksum, integrity, order count
+=== first failed transport ===
+[TypeError: fetch failed] {
+  [cause]: Error: read ECONNRESET
+    code: 'ECONNRESET',

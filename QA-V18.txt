@@ -1,0 +1,18 @@
+Node 24.24.0 / SQLite / Linux / isolated fixtures / 26-12-2026
+V17 sha256 bcebdf7423aecca01d50260e8b4bc33e4748dbe40a63d07d3cf1b98492bb2145
+Admin Growth browser harness, tab navigation, link, cost form submit, landing form width: PASS 390px PASS 768px PASS 1440px DONE
+No live credentials. Docker not tested.
+Archive regression before appending this report only
+71 1548602
+PASS storefront + 8 admin tabs (simulated DOM)
+PASS 49 API responses + 3 pages
+PASS v7 46 API responses, provider mocks, SEO, SQLite restore, UI scripts (DOM simulation)
+PASS v9 36 API responses + ad tags simulated
+PASS v15 65 API responses + FEFO, staff collision, returns, finance, channels, signed sandbox IPN
+500 orders, 130 reads, seconds: 2.06 p95 ms: 192
+PASS 63 users, roles, PDF, pagination, CRM, stock, session revocation
+PASS V16 TOTP, replay, role exemption, limit, consent, CAPI outbox dedup & hash (no network)
+PASS V17 88 HTTP responses, six departments, isolation, assignment, version conflicts, overdue, audit, stock
+PASS V17 final 60 HTTP responses: roles, scoped CRM, KPI, notices, AR, inventory, dealer, packing
+PASS V18 30 HTTP responses + consent, report, A/B, access, email queue, voucher, TikTok mock
+PASS migration -> V18 twice: integrity, existing login, order, stock, note

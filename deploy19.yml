@@ -1,0 +1,66 @@
+services:
+  postgres:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: hoangan
+      POSTGRES_PASSWORD: ${PG_PASSWORD:?set PG_PASSWORD}
+      POSTGRES_DB: shop
+    volumes: ["pgdata:/var/lib/postgresql/data"]
+    healthcheck:
+      test: ["CMD","pg_isready","-U","hoangan","-d","shop"]
+      interval: 5s
+      retries: 20
+    restart: unless-stopped
+  redis:
+    image: redis:7-alpine
+    command: ["redis-server","--maxmemory","128mb","--maxmemory-policy","allkeys-lru"]
+    restart: unless-stopped
+  web:
+    build: .
+    env_file: .env
+    environment: &db
+      DATABASE_URL: postgresql://hoangan:${PG_PASSWORD}@postgres:5432/shop
+      REDIS_URL: redis://redis:6379
+      HOST: 0.0.0.0
+      NODE_ENV: production
+      TRUST_EDGE19: ${TRUST_EDGE19:?set TRUST_EDGE19}
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_started
+    volumes: ["./data:/app/data"]
+    healthcheck:
+      test: ["CMD","node","-e","fetch('http://127.0.0.1:3000/healthz').then(r=>process.exit(r.ok?0:1))"]
+      interval: 15s
+      timeout: 8s
+    restart: unless-stopped
+  backup:
+    build: .
+    command: ["node","tools/schedule19.cjs"]
+    environment:
+      DATABASE_URL: postgresql://hoangan:${PG_PASSWORD}@postgres:5432/shop
+      S3_BUCKET: ${S3_BUCKET:-}
+      S3_ENDPOINT: ${S3_ENDPOINT:-}
+      AWS_ACCESS_KEY_ID: ${AWS_ACCESS_KEY_ID:-}
+      AWS_SECRET_ACCESS_KEY: ${AWS_SECRET_ACCESS_KEY:-}
+      AWS_REGION: ${AWS_REGION:-us-east-1}
+      ALERT_URL: ${ALERT_URL:-}
+    depends_on:
+      web:
+        condition: service_healthy
+    volumes: ["./data:/app/data:ro","./backups:/backups"]
+    restart: unless-stopped
+  edge:
+    image: nginx:alpine
+    environment:
+      TRUST_EDGE19: ${TRUST_EDGE19:?set TRUST_EDGE19}
+      NGINX_ENVSUBST_FILTER: ^TRUST_EDGE19$
+    volumes: ["./edge19.conf:/etc/nginx/templates/default.conf.template:ro","./certs:/certs:ro"]
+    ports: ["443:443"]
+    depends_on:
+      web:
+        condition: service_healthy
+    restart: unless-stopped
+volumes:
+  pgdata:

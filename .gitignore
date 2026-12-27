@@ -1,0 +1,8 @@
+/data/
+/private25/
+/.env
+/node_modules/
+/certs/
+/backups/
+*.log
+*.db*

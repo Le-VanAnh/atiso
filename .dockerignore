@@ -1,0 +1,16 @@
+data
+.env
+
+test*.mjs
+test-provider.cjs
+check-layout.mjs
+test15.cjs
+node_modules
+certs
+backups
+*.log
+.env.*
+*.db*
+*.pem
+test24.cjs
+private25/original.zip

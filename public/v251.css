@@ -1,0 +1,442 @@
+body,
+body
+  :is(
+    input,
+    select,
+    textarea,
+    button,
+    small,
+    summary,
+    .eyebrow,
+    .btn,
+    .stats,
+    nav,
+    a
+  ),
+body:is(.admin16, .ctv16, .account16)
+  :is(h1, h2, h3, h4, strong, th, td, b, label) {
+  font-family: "Be Vietnam Pro", Arial, sans-serif !important;
+}
+body :is(h1, h2, h3, h4),
+body header .brand b,
+body .footer16 .brand b,
+.shop16 .hero #heroTitle,
+.shop16 .story-text h2,
+.shop16 #home h2,
+.shop16 .product16 h3,
+.shop16 #detail h2 {
+  font-family: "Playfair Display", Georgia, serif !important;
+  line-height: 1.32 !important;
+  letter-spacing: -0.015em;
+}
+body :is(.price, .product16 .price, #detail .price, #n, .money251) {
+  font-family: Manrope, "Be Vietnam Pro", sans-serif !important;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.5;
+}
+body :is(h1, h2, h3, summary, p, label) {
+  overflow-wrap: anywhere;
+}
+body :is(input, textarea, select, button) {
+  line-height: 1.55;
+}
+body :is(input, textarea, select) {
+  min-width: 0;
+}
+body .ico251 {
+  width: 1.23em;
+  height: 1.23em;
+  display: inline-block;
+  vertical-align: -0.22em;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  fill: none;
+  pointer-events: none;
+  flex-shrink: 0;
+}
+body .brand b {
+  white-space: nowrap;
+}
+body .shopactions .bag16 {
+  white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+}
+.shop16 .hero #heroTitle {
+  font-size: clamp(36px, 4.05vw, 72px);
+  line-height: 1.26 !important;
+  font-weight: 600;
+}
+.shop16 .herocta a,
+.shop16 .story-text a {
+  font-size: 0.9rem;
+  line-height: 1.55;
+}
+.shop16 .herocta {
+  flex-wrap: wrap;
+}
+.shop16 .benefits16 span,
+.shop16 .product16 small,
+body.admin16 small,
+.ctv16 small {
+  font-size: 0.83rem;
+  line-height: 1.6;
+}
+body .officehead .brand b,
+body .shophead .brand b {
+  font-weight: 700;
+}
+.shop16 .slider251 {
+  position: relative;
+  min-width: 0;
+}
+.frame251 {
+  margin: 1rem auto;
+  max-width: 820px;
+  width: 100%;
+}
+.frame251 > img,
+.response251 img {
+  display: block;
+  width: 100%;
+  max-height: 520px;
+  object-fit: contain;
+  border-radius: 9px;
+}
+.frame251 > img {
+  aspect-ratio: 16/9;
+  object-fit: cover;
+}
+body .controls251 {
+  display: flex;
+  align-items: center;
+  position: absolute;
+  bottom: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 1px 4px;
+  background: #242820e8;
+  color: white;
+  border-radius: 30px;
+  white-space: nowrap;
+  gap: 4px;
+  z-index: 2;
+}
+body .controls251 button {
+  display: grid;
+  place-items: center;
+  padding: 0;
+  width: 40px;
+  height: 40px;
+  min-height: 0;
+  border: none;
+  background: transparent;
+  color: white;
+  border-radius: 100%;
+}
+body .controls251 span {
+  font:
+    600 13px Manrope,
+    sans-serif;
+}
+body .controls251 button:hover,
+body .controls251 button:focus-visible {
+  background: #80634a;
+}
+.shop16 #home .noPic251 {
+  grid-template-columns: 1fr !important;
+}
+.shop16 #home .noPic251 [hidden] {
+  display: none !important;
+}
+.response251 {
+  max-width: 640px;
+  border-left: 3px solid #b69a60;
+  padding: 14px;
+  margin-bottom: 16px;
+  background: #fff9;
+}
+.article25 figure {
+  margin: 1.6rem 0;
+}
+.article25 figure img {
+  height: auto;
+  aspect-ratio: auto;
+  object-fit: contain;
+}
+.article25 figcaption {
+  text-align: center;
+  color: #69533e;
+  padding: 0.5rem;
+  font-size: 0.88rem;
+}
+body.admin16 .c,
+body.admin16 .edit251,
+body.admin16 .block251 {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+}
+body.admin16 .c {
+  max-width: 960px;
+}
+.guide251 {
+  padding: 14px;
+  background: #f5efde;
+  border-radius: 8px;
+  line-height: 1.7;
+}
+.admin16 [data-section251] summary small {
+  float: right;
+  font-weight: 400;
+}
+.admin16 .edit251 {
+  margin: 16px 0;
+}
+.admin16 .block251 {
+  padding: 14px;
+  border: 1px solid #d7ddcf;
+  border-radius: 10px;
+  background: #f7f9f5;
+  margin: 10px 0;
+}
+.admin16 :is(.tools251, .add251) {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+.tools251 strong {
+  margin-right: auto;
+}
+.admin16 .edit251 :is(button, .upload251) {
+  width: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 40px;
+  border: 1px solid #c6d2bf;
+  border-radius: 7px;
+  padding: 8px 11px;
+  background: white;
+  color: #344638;
+  cursor: pointer;
+  font-size: 0.84rem;
+  margin: 0;
+  font-weight: 600;
+  position: relative;
+  overflow: hidden;
+}
+.admin16 .edit251 .upload251,
+.admin16 .edit251 button:hover {
+  background: #344638;
+  color: #fff;
+}
+.admin16 .upload251 input {
+  opacity: 0;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  cursor: pointer;
+}
+.upload251:focus-within {
+  outline: 2px solid #80634a;
+}
+.admin16 .edit251 [data-act251="trash-2"] {
+  color: #933d39;
+}
+.admin16 .photo251 {
+  display: grid;
+  grid-template-columns: 150px minmax(0, 1fr);
+  align-items: center;
+  gap: 14px;
+}
+.admin16 .photo251 img {
+  width: 100%;
+  max-height: 160px;
+  object-fit: contain;
+  border-radius: 8px;
+}
+.admin16 .edit251 textarea {
+  margin-top: 10px;
+  resize: vertical;
+}
+.admin16 .c > button {
+  position: relative;
+  box-shadow: 0 4px 18px #2222;
+}
+.admin16 .c {
+  padding-bottom: 24px;
+}
+.admin16 .c details {
+  scroll-margin-top: 90px;
+}
+.admin16 .c summary,
+.admin16 .extra,
+.admin16 .productadmin {
+  line-height: 1.6;
+}
+@media (min-width: 761px) {
+  .shop16 #help {
+    left: auto;
+    right: 18px;
+    bottom: 18px;
+  }
+  .shop16 #float {
+    right: 128px;
+  }
+  .shop16 #chat {
+    left: auto;
+    right: 18px;
+  }
+}
+@media (max-width: 1000px) {
+  body .shophead {
+    gap: 10px;
+    padding-inline: 14px;
+  }
+  .shophead nav a {
+    font-size: 0.84rem;
+  }
+}
+@media (max-width: 760px) {
+  body .shophead {
+    padding: 9px 12px;
+    gap: 6px;
+    display: flex;
+    justify-content: space-between;
+  }
+  body .shophead .brand {
+    gap: 1px 7px;
+  }
+  body .shophead .brand b {
+    font-size: 1.32rem;
+  }
+  body .shophead .brand:before {
+    width: 34px;
+  }
+  body .shophead .brand small {
+    font-size: 9px;
+  }
+  body .shophead .shopactions .bag16 {
+    font-size: 0.8rem;
+    min-height: 42px;
+    padding: 8px 9px;
+  }
+  body .bottomnav16 small {
+    font-size: 12px;
+    line-height: 1.55;
+  }
+  body .bottomnav16 .ico251 {
+    width: 21px;
+    height: 21px;
+  }
+  body .bottomnav16 a {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 3px;
+  }
+  body .hero .herocopy {
+    padding: 32px 6vw;
+  }
+  .shop16 .hero #heroTitle {
+    font-size: clamp(32px, 8.7vw, 45px);
+  }
+  body .hero .herocta {
+    gap: 12px;
+    align-items: center;
+  }
+  body .hero .herocta a {
+    font-size: 0.84rem;
+  }
+  body :is(input, select, textarea) {
+    font-size: 16px !important;
+  }
+  .admin16 .photo251 {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+  .admin16 .block251 {
+    padding: 9px;
+  }
+  .admin16 .edit251 :is(button, .upload251) {
+    padding: 8px;
+  }
+  body.admin16 .c,
+  body.admin16 .extra {
+    padding: 10px;
+  }
+  body .article25 h1 {
+    font-size: clamp(26px, 7vw, 36px);
+  }
+}
+@media (max-width: 370px) {
+  body .shophead .brand:before {
+    width: 26px;
+  }
+  body .shophead .brand b {
+    font-size: 1.08rem;
+  }
+  body .shophead .shopactions .bag16 {
+    padding: 6px;
+    font-size: 12px;
+  }
+  body .shophead {
+    padding-inline: 7px;
+  }
+  body .shophead .brand small {
+    display: none;
+  }
+  body .bottomnav16 small {
+    font-size: 11px;
+  }
+}
+
+body.admin16 .productadmin small,
+body.ctv16 .ctvproduct small,
+.admin16 .stats b {
+  font-family: Manrope, "Be Vietnam Pro", sans-serif !important;
+}
+.shop16 #story {
+  font:
+    400 clamp(16px, 1.25vw, 20px)/1.75 "Be Vietnam Pro",
+    sans-serif;
+  margin: 0 auto 1.4rem;
+}
+.admin16 #login:before {
+  font:
+    700 1.65rem/1.4 "Be Vietnam Pro",
+    sans-serif;
+}
+body .qty16 .ico251,
+body #cart .ico251 {
+  width: 16px;
+  height: 16px;
+}
+body .stars251 {
+  white-space: nowrap;
+  color: #80634a;
+}
+body .stars251 svg {
+  fill: currentColor;
+  width: 16px;
+  height: 16px;
+}
+.admin16 .c details > button {
+  margin-top: 8px;
+}
+.admin16 .c details[open] summary {
+  color: #344638;
+}
+@media (max-width: 760px) {
+  .shop16 .story-text h2 {
+    font-size: clamp(1.8rem, 7vw, 2.25rem);
+  }
+}

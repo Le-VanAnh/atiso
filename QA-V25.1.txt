@@ -1,0 +1,107 @@
+V25.1 • Node 24.24.0 • Playwright 1.66.1 • Chromium • Linux
+Các lần chạy cuối trên dữ liệu thử riêng. Bộ cũ dùng mẫu --fixture-v24 khi cần. test-v25 và test-v251 dùng 7 sản phẩm. Kiểm thử chiều rộng trình duyệt, chưa dùng thiết bị thật. Chặn yêu cầu bên ngoài trong bài giao diện V25.1. Chưa chạy Docker, Safari, thiết bị iOS/Android thật và dịch vụ bên thứ ba thật. Tải SQLite cục bộ không phải năng lực cam kết cho máy chủ thật.
+Các lỗi phát hiện và khắc phục:
+- Thay ký tự biểu tượng bằng SVG và chuyển font sang nội bộ. Kiểm tra bảng ký tự WOFF2 của 3 họ, 5 độ đậm từ 400 đến 800. Có các chữ tiếng Việt dựng sẵn, ký hiệu đồng có trong Manrope và Be Vietnam Pro. Playfair Display dùng cho tiêu đề, thiếu ký hiệu đồng.
+- Sửa nút lưu che thao tác ảnh và trạng thái sau lưu bài. Chạy lại trình duyệt.
+- Snapshot PostgreSQL ban đầu báo column index out of range. Đã đồng bộ metadata và lệnh tạo bảng khi nâng cấp, chạy lại với dữ liệu V25 và bài viết mới.
+- Cập nhật môi trường giả lập DOM nạp thêm script mới, selector đăng nhập, kiểm tra SVG hiện trên màn hình và thư mục public khi thử nâng cấp. Kiểm thử lại sau sửa.
+
+--- syntax251 ---
+PASS-syntax
+
+--- upgrade251 ---
+PASS V25 SQLite → V25.1 twice, old text, review, post, stock, price, seven SKUs, integrity
+
+--- pgup251 ---
+PASS V25 SQLite → V25.1 PostgreSQL → snapshot → V25.1 SQLite; original login, order, stock, CRM Unicode, spend, binary document and media + new blocks + gallery
+
+--- cmsfinal251 ---
+PASS 1440 add first, 2 uploads, reorder, delete, save, rotate, pause, back, local fonts, SVG, reviews, article image-text-image-text, escaped markup
+PASS 390 add first, 2 uploads, reorder, delete, save, rotate, pause, back, local fonts, SVG, reviews, article image-text-image-text, escaped markup
+
+--- sectionsfinal251 ---
+PASS 19 sections, multi-image controls, reduced motion, removal, invalid URL, interval and unauthenticated write rejected
+
+--- b251final ---
+PASS 7 SKU, gallery, SEO, private files, role isolation, versions, expiry, revoke, GTIN, prices
+PASS chat, COD free shipping, retry and restart
+checked 1440
+checked 390
+checked 320
+checked 768
+checked 430
+checked 1024
+checked 820
+PASS Chromium 7 widths
+
+--- refinal251 ---
+PASS reload staff
+PASS reload admin
+PASS lots, campaign, voucher fields, no duplicate dialogs, disabled filter
+PASS server-revoked admin token discarded
+PASS 430 px help bubble, product and cart images, invalid phone
+PASS shipping at 1m / above 1m, active voucher
+PASS profile success and persistence on save/clear
+PASS 390 price, stock clamp, total review declined, unload warning, hidden item removed
+PASS 390 admin preview, missing image fallback, return validation no alert
+PASS 390 CTV price/stock, docs and commission status
+PASS 1440 price, stock clamp, total review declined, unload warning, hidden item removed
+PASS 1440 admin preview, missing image fallback, return validation no alert
+PASS 1440 CTV price/stock, docs and commission status
+PASS 390 lost response after commit, reload, wrong phone denied, recovered exactly one COD + voucher
+PASS 390 lookup
+PASS 390 growth report refresh
+PASS 390 admin
+PASS 390 staff
+PASS 390 partner
+PASS 1440 search, cart, voucher, COD
+PASS 1440 lookup
+PASS 1440 growth report refresh
+PASS 1440 admin
+PASS 1440 staff
+PASS 1440 partner
+PASS 390 registration, invalid phone blocked, mail link confirmation, SMS OTP, application unlock (mock providers)
+
+--- regfinal251 ---
+test
+PASS storefront + 8 admin tabs (simulated DOM)
+PASS 49 API responses + 3 pages
+test-v7
+PASS v7 46 API responses, provider mocks, SEO, SQLite restore, UI scripts (DOM simulation)
+test-v9
+PASS v9 41 API responses + ad tags simulated
+test-v15
+PASS v15 65 API responses + FEFO, staff collision, returns, finance, channels, signed sandbox IPN
+test-team
+500 orders, 130 reads, seconds: 0.99 p95 ms: 239
+PASS 63 users, roles, PDF, pagination, CRM, stock, session revocation
+test-v16
+PASS V16 TOTP, replay, role exemption, limit, consent, CAPI outbox dedup & hash (no network)
+test-v17
+PASS completed tasks filter, active queue and department isolation
+PASS V17 92 HTTP responses, six departments, isolation, assignment, version conflicts, overdue, audit, stock
+test-final17
+PASS V17 final 60 HTTP responses: roles, scoped CRM, KPI, notices, AR, inventory, dealer, packing
+test-v18
+PASS V18 32 HTTP responses + consent, report, A/B, access, email queue, voucher, TikTok mock
+test-v19
+PASS V19 SQLite owner, revoke, catalog, BI, 3 Ads mocks 
+test-ops19
+Backup verified; keep private: backup
+Snapshot verified backup
+Restore verified
+PASS GHN mock mismatched ID, retry, failure, return, duplicate, no fake payment, media restore and damaged backup rejection
+test-v22
+PASS 105 customers, 210 completed orders, net profit inputs, segment totals beyond top 100, cancelled payment, partial + duplicate + full refund
+test-reports23
+PASS report role isolation, 20 concurrent calls coalesced, manual refresh, date scope, expiry and invalidation during compute
+test-v24
+PASS register, CTV verification gates, mock email + SMS, throttle, wrong OTP, changed number
+PASS lot, offer, landing, phone format, 101% rejected without overwriting disabled voucher
+PASS stock delta, reason, return fields
+PASS equal-total stale prices rolled back, retry once, stock lost after quote; 43 responses
+test-load19
+PASS receipt owner scope, wrong phone, CTV separation
+orders 0
+PASS 500 orders burst 50; retry x20 = 1; race 30 for 9 = 9; stock 0; 1374 ms p95 184 ms
+PASS 1000 parallel catalog requests 863 ms

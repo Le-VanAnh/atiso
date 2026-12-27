@@ -1,0 +1,90 @@
+V25 • Node 24.24.0 • SQLite • PostgreSQL thử nghiệm • Playwright Chromium
+node --check JS/CJS/MJS đạt. Không có bước biên dịch TS.
+Kiểm thử trình duyệt dùng kích thước giả lập, không chạy trên điện thoại thật. Các test cũ dùng mẫu V24 khi cần. Tải trên SQLite cục bộ, không ngoại suy cho máy chủ thật.
+Lần đầu thiếu thông báo CTV chưa phát hành. Đã sửa và chạy lại test-browser24. Test tài khoản có một lần hết thời gian đợi nút đăng nhập, chạy lại đạt, chưa xác định nguyên nhân. Tách thử PostgreSQL vào cùng môi trường mạng với DB sau lần kết nối lỗi.
+Chưa chạy Docker hoặc dịch vụ bên ngoài thật. Email và SMS mô phỏng.
+--- test-v25.cjs ---
+PASS 7 SKU, gallery, SEO, private files, role isolation, versions, expiry, revoke, GTIN, prices
+PASS chat, COD free shipping, retry and restart
+checked 1440
+checked 390
+checked 320
+checked 768
+checked 430
+PASS Chromium 5 widths
+--- Nâng cấp và khôi phục ---
+PASS migration -> V25 twice: integrity, existing login, order, stock, note
+PASS V18 SQLite → V25 PostgreSQL → snapshot → V25 SQLite; original login, order, stock, CRM Unicode, spend, binary document and media
+PASS V24.1 SQLite → V25 PostgreSQL → snapshot → V25 SQLite; original login, order, stock, CRM Unicode, spend, binary document and media
+--- Hồi quy trình duyệt, trích dòng đạt và lần chạy lại ---
+PASS reload staff
+PASS reload admin
+PASS lots, campaign, voucher fields, no duplicate dialogs, disabled filter
+PASS server-revoked admin token discarded
+PASS 430 px help bubble, product and cart images, invalid phone
+PASS shipping at 1m / above 1m, active voucher
+PASS profile success and persistence on save/clear
+PASS 390 price, stock clamp, total review declined, unload warning, hidden item removed
+PASS 390 admin preview, missing image fallback, return validation no alert
+PASS 390 lost response after commit, reload, wrong phone denied, recovered exactly one COD + voucher
+PASS 390 lookup
+PASS 390 growth report refresh
+PASS 390 admin
+PASS 390 staff
+PASS 390 partner
+PASS 1440 search, cart, voucher, COD
+PASS 1440 lookup
+PASS 1440 growth report refresh
+PASS 1440 admin
+PASS 1440 staff
+PASS 1440 partner
+PASS 390 price, stock clamp, total review declined, unload warning, hidden item removed
+PASS 390 admin preview, missing image fallback, return validation no alert
+PASS 390 CTV price/stock, docs and commission status
+PASS 1440 price, stock clamp, total review declined, unload warning, hidden item removed
+PASS 1440 admin preview, missing image fallback, return validation no alert
+PASS 1440 CTV price/stock, docs and commission status
+PASS 390 registration, invalid phone blocked, mail link confirmation, SMS OTP, application unlock (mock providers)
+--- Hồi quy và tải ---
+test
+PASS storefront + 8 admin tabs (simulated DOM)
+PASS 49 API responses + 3 pages
+test-v7
+PASS v7 46 API responses, provider mocks, SEO, SQLite restore, UI scripts (DOM simulation)
+test-v9
+PASS v9 41 API responses + ad tags simulated
+test-v15
+PASS v15 65 API responses + FEFO, staff collision, returns, finance, channels, signed sandbox IPN
+test-team
+500 orders, 130 reads, seconds: 5.77 p95 ms: 700
+PASS 63 users, roles, PDF, pagination, CRM, stock, session revocation
+test-v16
+PASS V16 TOTP, replay, role exemption, limit, consent, CAPI outbox dedup & hash (no network)
+test-v17
+PASS completed tasks filter, active queue and department isolation
+PASS V17 92 HTTP responses, six departments, isolation, assignment, version conflicts, overdue, audit, stock
+test-final17
+PASS V17 final 60 HTTP responses: roles, scoped CRM, KPI, notices, AR, inventory, dealer, packing
+test-v18
+PASS V18 32 HTTP responses + consent, report, A/B, access, email queue, voucher, TikTok mock
+test-v19
+PASS V19 SQLite owner, revoke, catalog, BI, 3 Ads mocks 
+test-ops19
+Backup verified; keep private: backup
+Snapshot verified backup
+Restore verified
+PASS GHN mock mismatched ID, retry, failure, return, duplicate, no fake payment, media restore and damaged backup rejection
+test-v22
+PASS 105 customers, 210 completed orders, net profit inputs, segment totals beyond top 100, cancelled payment, partial + duplicate + full refund
+test-reports23
+PASS report role isolation, 20 concurrent calls coalesced, manual refresh, date scope, expiry and invalidation during compute
+test-v24
+PASS register, CTV verification gates, mock email + SMS, throttle, wrong OTP, changed number
+PASS lot, offer, landing, phone format, 101% rejected without overwriting disabled voucher
+PASS stock delta, reason, return fields
+PASS equal-total stale prices rolled back, retry once, stock lost after quote; 43 responses
+test-load19
+PASS receipt owner scope, wrong phone, CTV separation
+orders 0
+PASS 500 orders burst 50; retry x20 = 1; race 30 for 9 = 9; stock 0; 5032 ms p95 638 ms
+PASS 1000 parallel catalog requests 3686 ms
